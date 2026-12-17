@@ -3,7 +3,7 @@ pump_name="Water Pump Controller Simulation"
 
 #Initial Values
 water_level = float(input("Enter water level (%): "))
-pump_state= "ON"
+pump_state= "OFF"
 
 print("mine:", mine_name)
 print("pump:", pump_name)
