@@ -1,4 +1,4 @@
-mine_name="Exxaro Platinum Mine"
+mine_name="Ubuntu Platinum Mine"
 pump_name="Water Pump Controller Simulation"
 
 #Initial Values
