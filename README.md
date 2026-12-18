@@ -1,73 +1,83 @@
+
 # Mining Water Pump Controller
 
-## 1. Project Overview
+## Project Overview
+A Python-based simulation of an automated mining water pump controller designed for a fictional mining operation, Ubuntu Platinum Mine.
 
-This project is a Python-based simulation of an automated water pump controller for a fictional mining operation.
-The system monitors the water level in a storage tank from the main water pump and determines whether a pump should start, stop, or maintain its previous operating state.
-The project demonstrates fundamental programming concepts used in industrial automation.
+The system monitors water levels and automatically determines whether a pump should start or stop using conditional logic and hysteresis.
 
-## 2. Project Objectives
+## Project Objectives
+- Simulate automated water pump control.
+- Apply Python programming to an industrial engineering problem.
+- Implement hysteresis to prevent unnecessary pump switching.
+- Validate operator inputs.
+- Handle invalid numerical inputs using exception handling.
 
-- Simulate water-level monitoring.
-- Apply Python variables and data types.
-- Use conditional statements to make control decisions.
-- Implement basic hysteresis logic.
-- Test the controller under different operating conditions.
-
-## 3. Technologies Used
-
+## Technologies Used
 - Python
 - Visual Studio Code
 - GitHub
 
-## 4. Control Requirements
+## System Specifications
 
-| Condition | Controller response |
+| Parameter | Value |
 |---|---|
-| Water level below 25% | Start pump |
-| Water level at or above 85% | Stop pump |
-| Water level between 25% and below 85% | Maintain previous state |
+| Mine | Ubuntu Platinum Mine |
+| Water level range | 0–100% |
+| Pump start threshold | Below 25% |
+| Pump stop threshold | At or above 85% |
+| Initial pump state | Entered by operator |
 
-Initial pump state: OFF.
+## Control Logic
 
-## 5. Control Logic
+The controller operates using the following conditions:
 
-The program receives a water-level reading from the user and evaluates it against the specified thresholds.
+1. If water level is below 25%, the pump switches ON.
+2. If water level is at or above 85%, the pump switches OFF.
+3. If water level is between 25% and 85%, the previous pump state is maintained.
 
-Hysteresis is implemented using separate start and stop thresholds. This prevents the controller from changing its operating state unnecessarily when the water level is between the thresholds.
+This behaviour is known as hysteresis.
 
-## 6. Testing and Results
+## Input Validation and Error Handling
 
-| Test | Water level | Previous state | Expected result |
+Version 2.0 introduces:
+- Numeric validation for water-level readings.
+- Water-level range validation (0–100%).
+- Previous pump-state validation (ON/OFF).
+- Error handling using try and except ValueError.
+- Prevention of control decisions when inputs are invalid.
+
+## Testing
+
+| Test | Water Level | Previous State | Expected Result |
 |---|---:|---|---|
 | A | 20% | OFF | ON |
 | B | 60% | OFF | OFF |
 | C | 60% | ON | ON |
 | D | 90% | ON | OFF |
+| E | 120% | OFF | Rejected |
+| F | abc | OFF | Rejected |
+| G | 60% | RUNNING | Rejected |
 
-All four tests were completed successfully.
-
-## 7. Skills Developed
-
+## Skills Developed
 - Python variables and data types
-- User input and output
-- Arithmetic and comparison operators
+- User input and type conversion
 - Conditional statements
-- Basic industrial control logic
-- Testing and troubleshooting
+- Comparison and logical operators
+- Hysteresis control
+- Boolean validation
+- Exception handling
+- Software testing and debugging
 
-## 8. Future Improvements
+## Future Improvements
+- Continuous monitoring using Python loops.
+- SQL database integration for recording water-level readings.
+- Pump runtime tracking.
+- Simulated sensor readings.
+- PLC and SCADA integration concepts.
 
-- Add validation for incorrect water-level inputs.
-- Allow the previous pump state to be entered.
-- Simulate continuous water-level monitoring.
-- Add fault and alarm conditions.
-- Explore integration with SQL maintenance records.
-- Later investigate PLC-based implementation.
-
-## 9. Important Engineering Note
-
-This is an educational software simulation. It is for skill and experience development. It is therefore not a safety-rated control system and must not be used to operate actual industrial equipment.
+## Disclaimer
+This project is an educational software simulation. It is for skill and experience development. It is therefore not a safety-rated industrial control system and must not be used to operate real mining equipment.
 
 ## 10. Project Status
 
